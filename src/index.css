@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Menlo', monospace;
+}
+
+:root {
+  /* Backgrounds */
+  --sn-bg: #F9F5EF;
+  --sn-card: #FDFAF6;
+  --sn-warm-light: #F4EFE7;
+  --sn-white: #FFFFFF;
+  --sn-dark: #1C1A17;
+
+  /* Typography */
+  --sn-fg-heading: #1C1A17;
+  --sn-fg-body: #6B6560;
+  --sn-fg-muted: #9E9890;
+  --sn-ink-pure: #1C1A17;
+
+  /* Primary — warm amber */
+  --sn-primary: #C17D2C;
+  --sn-primary-hover: #A96B20;
+  --sn-primary-soft: #F2E6D0;
+  --sn-fg-on-primary: #FFFFFF;
+
+  /* Borders & strokes */
+  --sn-border: #E2DAD0;
+  --sn-stroke: #E2DAD0;
+  --sn-stroke-light: rgba(28,26,23,0.07);
+  --sn-stroke-mid: #C8C0B4;
+
+  /* Shadows */
+  --sn-shadow-resting: 0 1px 3px rgba(28,26,23,0.07), 0 1px 2px rgba(28,26,23,0.04);
+  --sn-shadow-floating: 0 4px 24px rgba(28,26,23,0.09), 0 1px 4px rgba(28,26,23,0.04);
+  --sn-shadow-elevated: 0 8px 32px rgba(28,26,23,0.11), 0 2px 8px rgba(28,26,23,0.06);
+
+  /* Fonts */
+  --sn-font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sn-font-mono: 'IBM Plex Mono', 'Menlo', monospace;
+}
+
+html {
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background-color: var(--sn-bg);
+  color: var(--sn-fg-heading);
+  font-family: var(--sn-font-display);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection {
+  background: rgba(193, 125, 44, 0.18);
+  color: var(--sn-fg-heading);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--sn-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Mono utility */
+.sn-mono {
+  font-family: var(--sn-font-mono);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
